@@ -29,7 +29,7 @@ This diagram was made with `mermaid`. See [mermaid diagram doc](http://mermaid.j
 classDiagram
 direction LR
 class NetworkModel {
-    + ndarray interation
+    + ndarray interaction
     + ndarray basal
     + ndarray creation_rna          // s[0]
     + ndarray creation_protein      // s[1]
