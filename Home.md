@@ -33,8 +33,8 @@ class NetworkModel {
     + ndarray basal
     + ndarray creation_rna          // s[0]
     + ndarray creation_protein      // s[1]
-    + ndarray degration_rna         // d[0]
-    + ndarray degration_protein     // d[1]
+    + ndarray degradation_rna         // d[0]
+    + ndarray degradation_protein     // d[1]
     + ndarray burst_frequency_min   // a[0]
     + ndarray burst_frequency_max   // a[1]
     + ndarray burst_size            // a[2]
