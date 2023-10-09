@@ -6,6 +6,21 @@ https://packaging.python.org/en/latest/guides/using-testpypi/
 
 https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow
 
+https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams
+
+## Current Architecture
+
+Generated with `pyreverse -o png harissa` from `pylint` package.
+
+### Classes
+
+![classes](https://github.com/harissa-framework/harissa/assets/98320221/ac8c3932-ec8d-4a3a-8e55-b23ec433eb2d)
+
+### Packages
+
+![packages](https://github.com/harissa-framework/harissa/assets/98320221/4eea517d-1fb9-409f-b1bd-8790b0729c91)
+
+
 ## New Architecture
 
 This diagram was made with `mermaid`. See [mermaid diagram doc](http://mermaid.js.org/syntax/classDiagram.html) for more information.
