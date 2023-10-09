@@ -8,7 +8,7 @@ https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a
 
 ## New Architecture
 
-This diagram was made with mermaid. See [mermaid diagram doc](http://mermaid.js.org/syntax/classDiagram.html) for more information.
+This diagram was made with `mermaid`. See [mermaid diagram doc](http://mermaid.js.org/syntax/classDiagram.html) for more information.
 
 ```mermaid
 classDiagram
