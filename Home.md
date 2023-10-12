@@ -8,6 +8,8 @@ https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a
 
 https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams
 
+[Numpy docstring style](https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard)
+
 ## Current Architecture
 
 Generated with `pyreverse -o png harissa` from `pylint` package.
