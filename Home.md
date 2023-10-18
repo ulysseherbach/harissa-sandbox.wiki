@@ -93,7 +93,7 @@ NetworkModel o-- Simulation : Simulation
 Inference <|-- Hartree
 Inference <|-- Cardamom
 Simulation <|-- BrustyPDMP
-Simulation <|-- BrustyPDMP_fast
 Simulation <|-- ApproxODE
+BrustyPDMP <|-- BrustyPDMP_fast
 
 ```
