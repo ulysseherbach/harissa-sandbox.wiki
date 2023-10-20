@@ -32,7 +32,8 @@ This diagram was made with `mermaid`. See [mermaid diagram doc](http://mermaid.j
 
 ```mermaid
 classDiagram
-direction LR
+direction TB
+
 class NetworkModel {
     + ndarray interaction
     + ndarray basal
@@ -46,10 +47,10 @@ class NetworkModel {
     + Inference inference
     + Simulation simulation
 
-     
+    
     + __init__(int | None n_genes=None)
     + fit(ndarray data, ...) void
-    + simulate(ndarray timepoints, ...) dict
+    + simulate(ndarray timepoints) dict
 }
 
 class Cascade {
@@ -62,31 +63,42 @@ class Tree {
 
 class Inference {
     <<Interface>>
-    + run(ndarray data, ...)* dict
+    + run(ndarray data)* Inference.Result
 }
 
 class Hartree {
-    + run(ndarray data, ...) dict
+    + __init__(penalization_strength=1.0, tolerance=1e-5, max_iteration= 100, verbose=False)
+    + run(ndarray data) Inference.Result
 }
+
+class Hartree_Numba {
+    + __init__(penalization_strength=1.0, tolerance=1e-5, max_iteration= 100, verbose=False)
+    + run(ndarray data) Inference.Result
+}
+
 class Cardamom {
-    + run(ndarray data, ...) dict
+    + run(ndarray data) Inference.Result
 }
 
 class Simulation {
     <<Interface>>
-    + run(ndarray timepoints, ...)* ndarray
+    + run(ndarray timepoints)* Simulation.Result
 }
 
 class BrustyPDMP {
-    + run(ndarray nptimepoints, ...) ndarray
-}
-class BrustyPDMP_fast {
-    + run(ndarray timepoints, ...) ndarray
-}
-class ApproxODE {
-    + run(ndarray timepoints, ...) ndarray
+    + __init__(M0=None, P0=None, burnin=None, thin_adapt=True, verbose=False)
+    + run(ndarray nptimepoints) Simulation.Result
 }
 
+class BrustyPDMP_Numba {
+    + __init__(M0=None, P0=None, burnin=None, thin_adapt=True, verbose=False)
+    + run(ndarray timepoints, ...) Simulation.Result
+}
+
+class ApproxODE {
+    + __init__(M0=None, P0=None, burnin=None, verbose=False)
+    + run(ndarray timepoints, ...) Simulation.Result
+}
 
 NetworkModel <|-- Tree
 NetworkModel <|-- Cascade
@@ -95,8 +107,10 @@ NetworkModel o-- Simulation : Simulation
 
 Inference <|-- Hartree
 Inference <|-- Cardamom
+Hartree <|-- Hartree_Numba
+
 Simulation <|-- BrustyPDMP
 Simulation <|-- ApproxODE
-BrustyPDMP <|-- BrustyPDMP_fast
+BrustyPDMP <|-- BrustyPDMP_Numba
 
 ```
