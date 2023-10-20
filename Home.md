@@ -63,6 +63,7 @@ class Tree {
 
 class Inference {
     <<Interface>>
+    + DataClass Result
     + run(ndarray data)* Inference.Result
 }
 
@@ -82,6 +83,7 @@ class Cardamom {
 
 class Simulation {
     <<Interface>>
+    + DataClass Result
     + run(ndarray timepoints)* Simulation.Result
 }
 
