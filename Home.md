@@ -49,7 +49,7 @@ class NetworkModel {
 
     
     + __init__(int | None n_genes=None)
-    + fit(ndarray data, ...) void
+    + fit(ndarray data) void
     + simulate(ndarray timepoints) dict
 }
 
@@ -94,12 +94,12 @@ class BrustyPDMP {
 
 class BrustyPDMP_Numba {
     + __init__(M0=None, P0=None, burnin=None, thin_adapt=True, verbose=False)
-    + run(ndarray timepoints, ...) Simulation.Result
+    + run(ndarray timepoints) Simulation.Result
 }
 
 class ApproxODE {
     + __init__(M0=None, P0=None, burnin=None, verbose=False)
-    + run(ndarray timepoints, ...) Simulation.Result
+    + run(ndarray timepoints) Simulation.Result
 }
 
 NetworkModel <|-- Tree
