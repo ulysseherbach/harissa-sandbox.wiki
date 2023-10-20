@@ -3,12 +3,15 @@
 ## Useful links
 
 https://packaging.python.org/en/latest/guides/using-testpypi/
+https://packaging.python.org/en/latest/tutorials/packaging-projects/#uploading-the-distribution-archives
 
 https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow
 
 https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams
 
 [Numpy docstring style](https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard)
+
+https://pypi.org/project/sphinx-autodoc-typehints/
 
 ## Current Architecture
 
