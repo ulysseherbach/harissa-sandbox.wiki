@@ -51,17 +51,17 @@ class NetworkModel {
     + Inference inference
     + Simulation simulation
     
-    + __init__(int | None n_genes=None, *, Inference inference=Hartree(), Simulation simulation=BrustyPDMP())
+    + __init__(int | None n_genes=None, *, Inference inference, Simulation simulation)
     + fit(ndarray data) None
     + simulate(ndarray timepoints) Simulation.Result
 }
 
 class Cascade {
-    + __init__(int | None n_genes, autoactiv=False,*, Inference inference=Hartree(), Simulation simulation=BrustyPDMP())
+    + __init__(int | None n_genes, bool autoactiv,*, Inference inference, Simulation simulation)
 }
 
 class Tree {
-    + __init__(int | None n_genes, autoactiv=False,*, Inference inference=Hartree(), Simulation simulation=BrustyPDMP())
+    + __init__(int | None n_genes, bool autoactiv,*, Inference inference, Simulation simulation)
 }
 
 class Inference {
@@ -71,7 +71,7 @@ class Inference {
 }
 
 class Hartree {
-    + __init__(penalization_strength=1.0, tolerance=1e-5, max_iteration= 100, verbose=False, use_numba=True)
+    + __init__(float penalization_strength, float tolerance, int max_iteration, bool verbose, bool use_numba)
     + run(ndarray data) Inference.Result
 }
 
@@ -86,12 +86,12 @@ class Simulation {
 }
 
 class BrustyPDMP {
-    + __init__(M0=None, P0=None, burnin=None, thin_adapt=True, verbose=False, use_numba=True)
+    + __init__(ndarray | None M0, ndarray | None P0, float | None burnin, bool thin_adapt, bool verbose, bool use_numba)
     + run(ndarray nptimepoints) Simulation.Result
 }
 
 class ApproxODE {
-    + __init__(M0=None, P0=None, burnin=None, verbose=False, use_numba=True)
+    + __init__(ndarray | None M0, ndarray | None P0, float | None burnin, bool verbose, bool use_numba)
     + run(ndarray timepoints) Simulation.Result
 }
 
