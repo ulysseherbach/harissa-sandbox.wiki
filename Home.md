@@ -51,17 +51,17 @@ class NetworkModel {
     + Inference inference
     + Simulation simulation
     
-    + __init__(int | None n_genes=None)
+    + __init__(int | None n_genes=None, *, Inference inference=Hartree(), Simulation simulation=BrustyPDMP())
     + fit(ndarray data) None
     + simulate(ndarray timepoints) Simulation.Result
 }
 
 class Cascade {
-    + __init__(int | None n_genes, autoactiv=False)
+    + __init__(int | None n_genes, autoactiv=False,*, Inference inference=Hartree(), Simulation simulation=BrustyPDMP())
 }
 
 class Tree {
-    + __init__(int | None n_genes, autoactiv=False)
+    + __init__(int | None n_genes, autoactiv=False,*, Inference inference=Hartree(), Simulation simulation=BrustyPDMP())
 }
 
 class Inference {
