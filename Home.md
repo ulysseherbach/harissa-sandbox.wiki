@@ -2,16 +2,19 @@
 
 ## Useful links
 
+### CI/CD
 https://packaging.python.org/en/latest/guides/using-testpypi/
 https://packaging.python.org/en/latest/tutorials/packaging-projects/#uploading-the-distribution-archives
 
 https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow
 
-https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams
+### Documentation
 
 [Numpy docstring style](https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard)
 
 https://pypi.org/project/sphinx-autodoc-typehints/
+
+https://pypi.org/project/sphinx-pyproject/
 
 ## Current Architecture
 
@@ -28,11 +31,12 @@ Generated with `pyreverse -o png harissa` from `pylint` package.
 
 ## New Architecture
 
-This diagram was made with `mermaid`. See [mermaid diagram doc](http://mermaid.js.org/syntax/classDiagram.html) for more information.
+This diagram was made with `mermaid`. See [mermaid diagram doc](http://mermaid.js.org/syntax/classDiagram.html) and/or [Github diagram doc](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)
+ for more information.
 
 ```mermaid
 classDiagram
-direction TB
+direction LR
 
 class NetworkModel {
     + ndarray interaction
@@ -46,7 +50,6 @@ class NetworkModel {
     + ndarray burst_size            // a[2]
     + Inference inference
     + Simulation simulation
-
     
     + __init__(int | None n_genes=None)
     + fit(ndarray data) void
@@ -68,12 +71,7 @@ class Inference {
 }
 
 class Hartree {
-    + __init__(penalization_strength=1.0, tolerance=1e-5, max_iteration= 100, verbose=False)
-    + run(ndarray data) Inference.Result
-}
-
-class Hartree_Numba {
-    + __init__(penalization_strength=1.0, tolerance=1e-5, max_iteration= 100, verbose=False)
+    + __init__(penalization_strength=1.0, tolerance=1e-5, max_iteration= 100, verbose=False, use_numba=True)
     + run(ndarray data) Inference.Result
 }
 
@@ -88,17 +86,12 @@ class Simulation {
 }
 
 class BrustyPDMP {
-    + __init__(M0=None, P0=None, burnin=None, thin_adapt=True, verbose=False)
+    + __init__(M0=None, P0=None, burnin=None, thin_adapt=True, verbose=False, use_numba=True)
     + run(ndarray nptimepoints) Simulation.Result
 }
 
-class BrustyPDMP_Numba {
-    + __init__(M0=None, P0=None, burnin=None, thin_adapt=True, verbose=False)
-    + run(ndarray timepoints) Simulation.Result
-}
-
 class ApproxODE {
-    + __init__(M0=None, P0=None, burnin=None, verbose=False)
+    + __init__(M0=None, P0=None, burnin=None, verbose=False, use_numba=True)
     + run(ndarray timepoints) Simulation.Result
 }
 
@@ -109,10 +102,8 @@ NetworkModel o-- Simulation : Simulation
 
 Inference <|-- Hartree
 Inference <|-- Cardamom
-Hartree <|-- Hartree_Numba
 
 Simulation <|-- BrustyPDMP
 Simulation <|-- ApproxODE
-BrustyPDMP <|-- BrustyPDMP_Numba
 
 ```
