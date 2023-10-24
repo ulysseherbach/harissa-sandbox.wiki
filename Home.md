@@ -52,8 +52,8 @@ class NetworkModel {
     + Simulation simulation
     
     + __init__(int | None n_genes=None)
-    + fit(ndarray data) void
-    + simulate(ndarray timepoints) dict
+    + fit(ndarray data) None
+    + simulate(ndarray timepoints) Simulation.Result
 }
 
 class Cascade {
