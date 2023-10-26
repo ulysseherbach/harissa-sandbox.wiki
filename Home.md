@@ -36,7 +36,7 @@ This diagram was made with `mermaid`. See [mermaid diagram doc](http://mermaid.j
 
 ```mermaid
 classDiagram
-direction LR
+direction TB
 
 class NetworkModel {
     + ndarray interaction
@@ -52,16 +52,16 @@ class NetworkModel {
     + Simulation simulation
     
     + __init__(int | None n_genes=None, *, Inference inference, Simulation simulation)
-    + fit(ndarray data) None
-    + simulate(ndarray timepoints) Simulation.Result
+    + fit(ndarray data) Inference.Result
+    + simulate(ndarray timepoints, ndarray | None M0, ndarray | None P0, float | None burn_in) Simulation.Result
 }
 
 class Cascade {
-    + __init__(int | None n_genes, bool autoactiv,*, Inference inference, Simulation simulation)
+    + __init__(int n_genes, bool autoactiv)
 }
 
 class Tree {
-    + __init__(int | None n_genes, bool autoactiv,*, Inference inference, Simulation simulation)
+    + __init__(int n_genes, bool autoactiv)
 }
 
 class Inference {
@@ -82,17 +82,17 @@ class Cardamom {
 class Simulation {
     <<Interface>>
     + DataClass Result
-    + run(ndarray timepoints)* Simulation.Result
+    + run(ndarray initial_state, ndarray timepoints, ndarray burst...)* Simulation.Result
 }
 
-class BrustyPDMP {
-    + __init__(ndarray | None M0, ndarray | None P0, float | None burnin, bool thin_adapt, bool verbose, bool use_numba)
-    + run(ndarray nptimepoints) Simulation.Result
+class BurstyPDMP {
+    + __init__(bool thin_adapt, bool verbose, bool use_numba)
+    + run(ndarray initial_state, ndarray timepoints, ndarray burst...) Simulation.Result
 }
 
 class ApproxODE {
-    + __init__(ndarray | None M0, ndarray | None P0, float | None burnin, bool verbose, bool use_numba)
-    + run(ndarray timepoints) Simulation.Result
+    + __init__(bool verbose, bool use_numba)
+    + run(ndarray initial_state, ndarray timepoints, ndarray burst...) Simulation.Result
 }
 
 NetworkModel <|-- Tree
@@ -103,7 +103,7 @@ NetworkModel o-- Simulation : Simulation
 Inference <|-- Hartree
 Inference <|-- Cardamom
 
-Simulation <|-- BrustyPDMP
+Simulation <|-- BurstyPDMP
 Simulation <|-- ApproxODE
 
 ```
