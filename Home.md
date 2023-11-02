@@ -56,14 +56,6 @@ class NetworkModel {
     + simulate(ndarray timepoints, ndarray | None M0, ndarray | None P0, float | None burn_in) Simulation.Result
 }
 
-class Cascade {
-    + __init__(int n_genes, bool autoactiv)
-}
-
-class Tree {
-    + __init__(int n_genes, bool autoactiv)
-}
-
 class Inference {
     <<Interface>>
     + DataClass Result
@@ -95,8 +87,6 @@ class ApproxODE {
     + run(ndarray initial_state, ndarray timepoints, ndarray burst...) Simulation.Result
 }
 
-NetworkModel <|-- Tree
-NetworkModel <|-- Cascade
 NetworkModel o-- Inference : Calibration
 NetworkModel o-- Simulation : Simulation
 
