@@ -38,15 +38,15 @@ This diagram was made with `mermaid`. See [mermaid diagram doc](http://mermaid.j
 classDiagram
 direction TB
 class NetworkModel {
-    + burst_frequency_min: np.ndarray | None   %% a[0]
-    + burst_frequency_max: np.ndarray | None   %% a[1]
-    + burst_size: np.ndarray | None            %% a[2]
+    + burst_frequency_min: np.ndarray | None   # a[0]
+    + burst_frequency_max: np.ndarray | None   # a[1]
+    + burst_size: np.ndarray | None            # a[2]
     + creation_rna: np.ndarray | None
     + creation_protein: np.ndarray | None
-    + degradation_rna: np.ndarray | None       %% d[0]
-    + degradation_protein: np.ndarray | None   %% d[1]
+    + degradation_rna: np.ndarray | None       # d[0]
+    + degradation_protein: np.ndarray | None   # d[1]
     + basal: np.ndarray | None
-    + interaction: np.ndarray | None           %% inter
+    + interaction: np.ndarray | None           # inter
 
     + Inference inference
     + Simulation simulation
