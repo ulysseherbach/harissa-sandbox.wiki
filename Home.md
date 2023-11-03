@@ -34,6 +34,8 @@ Generated with `pyreverse -o png harissa` from `pylint` package.
 This diagram was made with `mermaid`. See [mermaid diagram doc](http://mermaid.js.org/syntax/classDiagram.html) and/or [Github diagram doc](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)
  for more information.
 
+### Goal
+
 ```mermaid
 classDiagram
 direction TB
@@ -73,18 +75,19 @@ class Cardamom {
 
 class Simulation {
     <<Interface>>
+    + DataClass Parameter
     + DataClass Result
-    + run(ndarray initial_state, ndarray timepoints, ndarray burst...)* Simulation.Result
+    + run(parameter: Simulation.Parameter)* Simulation.Result
 }
 
 class BurstyPDMP {
     + __init__(bool thin_adapt, bool verbose, bool use_numba)
-    + run(ndarray initial_state, ndarray timepoints, ndarray burst...) Simulation.Result
+    + run(parameter: Simulation.Parameter) Simulation.Result
 }
 
 class ApproxODE {
     + __init__(bool verbose, bool use_numba)
-    + run(ndarray initial_state, ndarray timepoints, ndarray burst...) Simulation.Result
+    + run(parameter: Simulation.Parameter) Simulation.Result
 }
 
 NetworkModel o-- Inference : Calibration
