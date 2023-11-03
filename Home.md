@@ -34,8 +34,6 @@ Generated with `pyreverse -o png harissa` from `pylint` package.
 This diagram was made with `mermaid`. See [mermaid diagram doc](http://mermaid.js.org/syntax/classDiagram.html) and/or [Github diagram doc](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)
  for more information.
 
-### Goal
-
 ```mermaid
 classDiagram
 direction TB
@@ -45,8 +43,8 @@ class NetworkModel {
     + ndarray basal
     + ndarray creation_rna          // s[0]
     + ndarray creation_protein      // s[1]
-    + ndarray degradation_rna         // d[0]
-    + ndarray degradation_protein     // d[1]
+    + ndarray degradation_rna       // d[0]
+    + ndarray degradation_protein   // d[1]
     + ndarray burst_frequency_min   // a[0]
     + ndarray burst_frequency_max   // a[1]
     + ndarray burst_size            // a[2]
@@ -60,9 +58,23 @@ class NetworkModel {
 
 class Inference {
     <<Interface>>
-    + DataClass Result
     + run(ndarray data)* Inference.Result
 }
+
+class `Inference.Result` {
+    <<DataClass>>
+    + burst_frequency_min: np.ndarray | None
+    + burst_frequency_max: np.ndarray | None
+    + burst_size: np.ndarray | None
+    + creation_rna: np.ndarray | None
+    + creation_protein: np.ndarray | None
+    + degradation_rna: np.ndarray | None
+    + degradation_protein: np.ndarray | None
+    + basal: np.ndarray | None
+    + interaction: np.ndarray | None
+}
+
+Inference *-- `Inference.Result` : nested
 
 class Hartree {
     + __init__(float penalization_strength, float tolerance, int max_iteration, bool verbose, bool use_numba)
@@ -75,10 +87,31 @@ class Cardamom {
 
 class Simulation {
     <<Interface>>
-    + DataClass Parameter
-    + DataClass Result
     + run(parameter: Simulation.Parameter)* Simulation.Result
 }
+
+class `Simulation.Parameter` {
+    <<DataClass>>
+    + initial_state: np.ndarray
+    + time_points: np.ndarray
+    + burst_frequency_min: np.ndarray
+    + burst_frequency_max: np.ndarray
+    + burst_size: np.ndarray
+    + degradation_rna: np.ndarray
+    + degradation_protein: np.ndarray
+    + basal: np.ndarray
+    + interaction: np.ndarray
+}
+
+class `Simulation.Result` {
+    <<DataClass>>
+    + time_points : ndarray
+    + rna_levels : ndarray
+    + protein_levels : ndarray
+}
+
+Simulation *-- `Simulation.Parameter` : nested
+Simulation *-- `Simulation.Result` : nested 
 
 class BurstyPDMP {
     + __init__(bool thin_adapt, bool verbose, bool use_numba)
@@ -93,10 +126,10 @@ class ApproxODE {
 NetworkModel o-- Inference : Calibration
 NetworkModel o-- Simulation : Simulation
 
-Inference <|-- Hartree
-Inference <|-- Cardamom
+Inference <|.. Hartree
+Inference <|.. Cardamom
 
-Simulation <|-- BurstyPDMP
-Simulation <|-- ApproxODE
+Simulation <|.. BurstyPDMP
+Simulation <|.. ApproxODE
 
 ```
