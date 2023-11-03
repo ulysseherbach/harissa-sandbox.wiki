@@ -36,7 +36,7 @@ This diagram was made with `mermaid`. See [mermaid diagram doc](http://mermaid.j
 
 ```mermaid
 classDiagram
-direction TB
+direction LR
 
 class NetworkModel {
     + ndarray interaction
@@ -51,7 +51,7 @@ class NetworkModel {
     + Inference inference
     + Simulation simulation
     
-    + __init__(int | None n_genes=None, *, Inference inference, Simulation simulation)
+    %% + __init__(int | None n_genes=None, *, Inference inference, Simulation simulation)
     + fit(ndarray data) Inference.Result
     + simulate(ndarray timepoints, ndarray | None M0, ndarray | None P0, float | None burn_in) Simulation.Result
 }
@@ -77,7 +77,12 @@ class `Inference.Result` {
 Inference *-- `Inference.Result` : nested
 
 class Hartree {
-    + __init__(float penalization_strength, float tolerance, int max_iteration, bool verbose, bool use_numba)
+    + penalization_strength: float
+    + tolerance: float
+    + max_iteration: int
+    + is_verbose: bool
+    + use_numba: bool
+    %% + __init__(float penalization_strength, float tolerance, int max_iteration, bool verbose, bool use_numba)
     + run(ndarray data) Inference.Result
 }
 
@@ -114,12 +119,17 @@ Simulation *-- `Simulation.Parameter` : nested
 Simulation *-- `Simulation.Result` : nested 
 
 class BurstyPDMP {
-    + __init__(bool thin_adapt, bool verbose, bool use_numba)
+    + thin_adapt: bool
+    + is_verbose: bool
+    + use_numba: bool
+    %% + __init__(bool thin_adapt, bool verbose, bool use_numba)
     + run(parameter: Simulation.Parameter) Simulation.Result
 }
 
 class ApproxODE {
-    + __init__(bool verbose, bool use_numba)
+    + is_verbose : bool
+    + use_numba: bool
+    %% + __init__(bool verbose, bool use_numba)
     + run(parameter: Simulation.Parameter) Simulation.Result
 }
 
