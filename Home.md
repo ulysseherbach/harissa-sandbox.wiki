@@ -36,8 +36,7 @@ This diagram was made with `mermaid`. See [mermaid diagram doc](http://mermaid.j
 
 ```mermaid
 classDiagram
-direction LR
-
+direction TB
 class NetworkModel {
     + ndarray interaction
     + ndarray basal
@@ -72,8 +71,6 @@ class `Inference.Result` {
     + basal: np.ndarray | None
     + interaction: np.ndarray | None
 }
-
-Inference *-- `Inference.Result` : nested
 
 class Hartree {
     + penalization_strength: float
@@ -113,9 +110,6 @@ class `Simulation.Result` {
     + protein_levels : ndarray
 }
 
-Simulation *-- `Simulation.Parameter` : nested
-Simulation *-- `Simulation.Result` : nested 
-
 class BurstyPDMP {
     + thin_adapt: bool
     + is_verbose: bool
@@ -129,6 +123,8 @@ class ApproxODE {
     + run(parameter: Simulation.Parameter) Simulation.Result
 }
 
+`Inference.Result` --* Inference : nested
+
 NetworkModel o-- Inference : Calibration
 NetworkModel o-- Simulation : Simulation
 
@@ -137,5 +133,7 @@ Inference <|.. Cardamom
 
 Simulation <|.. BurstyPDMP
 Simulation <|.. ApproxODE
+`Simulation.Parameter` --* Simulation : nested
+`Simulation.Result` --* Simulation : nested 
 
 ```
