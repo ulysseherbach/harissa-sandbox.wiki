@@ -51,7 +51,6 @@ class NetworkModel {
     + Inference inference
     + Simulation simulation
     
-    %% + __init__(int | None n_genes=None, *, Inference inference, Simulation simulation)
     + fit(ndarray data) Inference.Result
     + simulate(ndarray timepoints, ndarray | None M0, ndarray | None P0, float | None burn_in) Simulation.Result
 }
@@ -82,7 +81,6 @@ class Hartree {
     + max_iteration: int
     + is_verbose: bool
     + use_numba: bool
-    %% + __init__(float penalization_strength, float tolerance, int max_iteration, bool verbose, bool use_numba)
     + run(ndarray data) Inference.Result
 }
 
@@ -122,14 +120,12 @@ class BurstyPDMP {
     + thin_adapt: bool
     + is_verbose: bool
     + use_numba: bool
-    %% + __init__(bool thin_adapt, bool verbose, bool use_numba)
     + run(parameter: Simulation.Parameter) Simulation.Result
 }
 
 class ApproxODE {
     + is_verbose : bool
     + use_numba: bool
-    %% + __init__(bool verbose, bool use_numba)
     + run(parameter: Simulation.Parameter) Simulation.Result
 }
 
