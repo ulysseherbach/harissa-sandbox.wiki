@@ -16,7 +16,7 @@ _NB: It is possible to associate a tag with the commit (CLI or GUI but not web)_
 ### Releasing
 
 For a new release, it is required to use a tag:
-* Option 1: use an existing tag (e.g., from the latest push)
+* Option 1: use an existing tag (e.g., from the latest commit)
 * Option 2: create a new tag using pattern `{major}.{minor}.{patch}`
 
 > This will launch deployment to PyPI using the tag as version name  
