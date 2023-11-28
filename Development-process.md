@@ -13,7 +13,7 @@ Typical process for updating Harissa:
 
 _NB: It is possible to associate a tag with the commit (CLI or GUI but not web)_
 
-### Releases
+### Releasing
 
 For a new release, it is required to use a tag:
 * Option 1: use an existing tag (e.g., from the latest push)
