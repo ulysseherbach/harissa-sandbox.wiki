@@ -6,7 +6,7 @@ Typical process for updating Harissa:
 
 ### Merging
 
-* Once a feature is ready, merge the branch into `main` (pull request needed)
+* Once a feature is ready, merge the branch back into `main` (pull request needed)
 
 > This will launch deployment to TestPyPI with version pattern `{latest_tag + 0.0.1}.dev{distance}`  
 > This will also deploy the documentation for the corresponding version
