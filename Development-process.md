@@ -3,6 +3,7 @@ Typical process for updating Harissa:
 * Once the feature is ready, merge the branch into `main` (pull request needed)  
 _This will launch deployment to TestPyPI using the following pattern:_  
 `{latest tag}.dev{distance}`
-* For a new release, create a corresponding tag using the usual pattern:  
-`{major}.{minor}.{patch}`  
+* For a new release, it required to use a corresponding tag:  
+Option 1: use an existing tag (e.g., from the latest push)  
+Option 2: create a new tag using the `{major}.{minor}.{patch}` pattern  
 _This will launch deployment to PyPI using the tag as version name_
