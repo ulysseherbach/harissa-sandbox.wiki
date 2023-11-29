@@ -11,6 +11,7 @@ https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a
 ### Documentation
 
 [Numpy docstring style](https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard)
+
 [Example of numpy style](https://www.sphinx-doc.org/en/master/usage/extensions/example_numpy.html)
 
 https://pypi.org/project/sphinx-autodoc-typehints/
