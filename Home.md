@@ -39,17 +39,22 @@ This diagram was made with `mermaid`. See [mermaid diagram doc](http://mermaid.j
 ```mermaid
 classDiagram
 direction TB
-class NetworkModel {
+class NetworkParameter {
     + burst_frequency_min: np.ndarray | None   # a[0]
     + burst_frequency_max: np.ndarray | None   # a[1]
     + burst_size: np.ndarray | None            # a[2]
-    + creation_rna: np.ndarray | None
-    + creation_protein: np.ndarray | None
+    + creation_rna: np.ndarray | None          # s[0]
+    + creation_protein: np.ndarray | None      # s[1]
     + degradation_rna: np.ndarray | None       # d[0]
     + degradation_protein: np.ndarray | None   # d[1]
     + basal: np.ndarray | None
     + interaction: np.ndarray | None           # inter
 
+    + check_all_specified(): bool
+}
+
+class NetworkModel {
+    + NetworkParameter parameter
     + Inference inference
     + Simulation simulation
     
@@ -64,15 +69,8 @@ class Inference {
 
 class `Inference.Result` {
     <<DataClass>>
-    + burst_frequency_min: np.ndarray | None
-    + burst_frequency_max: np.ndarray | None
-    + burst_size: np.ndarray | None
-    + creation_rna: np.ndarray | None
-    + creation_protein: np.ndarray | None
-    + degradation_rna: np.ndarray | None
-    + degradation_protein: np.ndarray | None
-    + basal: np.ndarray | None
-    + interaction: np.ndarray | None
+    + NetworkParameter parameter
+    # Other attributes 
 }
 
 class Hartree {
@@ -90,20 +88,7 @@ class Cardamom {
 
 class Simulation {
     <<Interface>>
-    + run(parameter: Simulation.Parameter)* Simulation.Result
-}
-
-class `Simulation.Parameter` {
-    <<DataClass>>
-    + initial_state: np.ndarray
-    + time_points: np.ndarray
-    + burst_frequency_min: np.ndarray
-    + burst_frequency_max: np.ndarray
-    + burst_size: np.ndarray
-    + degradation_rna: np.ndarray
-    + degradation_protein: np.ndarray
-    + basal: np.ndarray
-    + interaction: np.ndarray
+    + run(initial_state: np.ndarray, time_points: np.ndarray, parameter: NetworkParameter)* Simulation.Result
 }
 
 class `Simulation.Result` {
@@ -117,18 +102,19 @@ class BurstyPDMP {
     + thin_adapt: bool
     + is_verbose: bool
     + use_numba: bool
-    + run(parameter: Simulation.Parameter) Simulation.Result
+    + run(initial_state: np.ndarray, time_points: np.ndarray, parameter: NetworkParameter) Simulation.Result
 }
 
 class ApproxODE {
     + is_verbose : bool
     + use_numba: bool
-    + run(parameter: Simulation.Parameter) Simulation.Result
+    + run(initial_state: np.ndarray, time_points: np.ndarray, parameter: NetworkParameter) Simulation.Result
 }
 
 `Inference.Result` --* Inference : nested
 
 NetworkModel o-- Inference : Calibration
+NetworkModel o-- NetworkParameter
 NetworkModel o-- Simulation : Simulation
 
 Inference <|.. Hartree
@@ -136,7 +122,6 @@ Inference <|.. Cardamom
 
 Simulation <|.. BurstyPDMP
 Simulation <|.. ApproxODE
-`Simulation.Parameter` --* Simulation : nested
 `Simulation.Result` --* Simulation : nested 
 
 ```
