@@ -111,10 +111,13 @@ class ApproxODE {
     + run(initial_state: np.ndarray, time_points: np.ndarray, parameter: NetworkParameter) Simulation.Result
 }
 
+
+NetworkParameter --o `Inference.Result`
 `Inference.Result` --* Inference : nested
 
+
+NetworkParameter --o NetworkModel
 NetworkModel o-- Inference : Calibration
-NetworkModel o-- NetworkParameter
 NetworkModel o-- Simulation : Simulation
 
 Inference <|.. Hartree
