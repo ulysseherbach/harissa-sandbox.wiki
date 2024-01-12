@@ -8,6 +8,10 @@ https://packaging.python.org/en/latest/tutorials/packaging-projects/#uploading-t
 
 https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow
 
+### Conda forge
+
+https://conda-forge.org/docs/maintainer/adding_pkgs.html
+
 ### Documentation
 
 [Numpy docstring style](https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard)
