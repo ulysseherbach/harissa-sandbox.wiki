@@ -132,3 +132,21 @@ Simulation <|.. ApproxODE
 `Simulation.Result` --* Simulation : nested 
 
 ```
+
+## Cardamom simulate_data.py
+
+input: data_real (n_cells, n_genes_stim) int
+
+output: { data_sim(n_cells, n_genes_stim) uint, time_points(n_cells,) float }
+
+0) data_bool = binarized(data_real)
+1) extract cells at t == 0.0 ==> pool of indices of cells
+2) - data_real[:, 0] = int(time_points[:] != 0.0)
+   - data_sim[:, 0] = uint(time_points[:] != 0.0)
+   - data_bool[:, 0] = uint(time_points[:] != 0.0)
+3) loop through total number of cells
+  - at line i check t if time_points[i] == 0.0 then data_sim[i, 1:] = data_real[i, 1:]
+    else draw uniformly a index i_0 from the pool
+  - M0 = data_real[i_0, :] and P0 = data_bool[i_0, :]
+  - data_sim[i] = np.random.poisson(simulate(time_points[i], M0, P0).rna_levels[0])
+4) after loop save data_sim   
